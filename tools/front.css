@@ -1,13 +1,14 @@
 * { box-sizing: border-box; }
 html, body { width: 1024px; height: 1024px; margin: 0; }
 body {
+  position: relative;
   overflow: hidden;
   background: #f6f1e6;
   color: #14213d;
   font: 500 28px/1 Bahnschrift, "Arial Narrow", sans-serif;
   font-variation-settings: "wdth" 75;
 }
-h1, h2, p, ul { margin: 0; padding: 0; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
 .top {
   display: flex;
   justify-content: space-between;
@@ -34,7 +35,6 @@ h1 span { color: #b42318; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  overflow: hidden;
   background: #14213d;
   border-radius: 3px;
   color: #fff;
@@ -44,52 +44,69 @@ h1 span { color: #b42318; }
 .tl span { padding: 0 8px; border-left: 2px solid #ffd23f; }
 .tl span:last-child { margin-right: 4px; }
 .tl b { color: #ffd23f; }
-.leads, .secondary {
+main {
   display: grid;
-  margin: 7px 14px 0;
-  gap: 9px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 13px;
+  margin: 5px 14px 0;
 }
-.leads { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.secondary { grid-template-columns: minmax(0, 1fr) 424px minmax(0, 1fr); }
-.lead { min-width: 0; }
+.column { min-width: 0; }
+.desk { margin-bottom: 7px; }
+.desk h2, .mapbox h2 {
+  height: 31px;
+  padding: 2px 5px;
+  font-size: 28px;
+  background: var(--region, #14213d);
+  font-weight: 700;
+  color: #fff;
+}
 .pic {
-  height: 58px;
+  height: 54px;
   position: relative;
   border: 1px solid #c4b591;
-  border-radius: 3px;
   overflow: hidden;
 }
 .pic svg { display: block; width: 100%; height: 100%; }
+.column:not(:last-child) .pic { height: 64px; }
 .over {
   position: absolute;
   right: 4px;
-  bottom: 5px;
-  border-radius: 2px;
-  padding: 2px 5px;
+  bottom: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  line-height: 25px;
+  white-space: nowrap;
+}
+.over b {
+  padding: 0 5px;
   color: #14213d;
   background: #ffd23f;
-  white-space: nowrap;
 }
-h2 {
-  font: 700 34px/.99 Cambria, Georgia, serif;
+h3 {
+  font: 700 28px/1 Cambria, Georgia, serif;
   letter-spacing: -.02em;
   color: #111;
-  margin: 3px 0 2px;
-  min-height: 67px;
+  margin: 3px 0;
 }
-.secondary .pic { height: 47px; }
-.secondary h2 { font-size: 31px; min-height: 61px; }
-.meta {
+ul { list-style: none; }
+.brief {
   display: flex;
+  width: 125%;
+  transform: scaleX(.8);
+  transform-origin: left center;
   justify-content: space-between;
   align-items: center;
-  gap: 4px;
-  line-height: 1;
+  gap: 6px;
+  height: 29px;
+  border-top: 1px solid #d6cbb3;
   white-space: nowrap;
 }
-.place { font-weight: 700; }
+.brief p { font-weight: 600; color: #151d29; }
 .tag {
   display: inline-block;
+  flex: none;
   border-radius: 2px;
   font-weight: 600;
   padding: 0 4px;
@@ -103,29 +120,12 @@ h2 {
   overflow: hidden;
   background: #dae7f1;
 }
-.mapbox svg { display: block; width: 100%; height: 100%; }
-.briefs {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
-  margin: 5px 14px 0;
-  border-top: 3px solid #14213d;
-}
-.briefs ul { list-style: none; }
-.brief {
-  height: 53px;
-  border-bottom: 1px solid #d6cbb3;
-  padding-top: 0;
-}
-.brief-body {
-  width: 114.9425%;
-  transform: scaleX(.87);
-  transform-origin: left center;
-}
-.brief .meta { height: 26px; }
-.brief p { font-weight: 600; color: #151d29; line-height: 27px; white-space: nowrap; }
+.mapbox svg { display: block; width: 100%; height: auto; }
 footer {
-  margin: 5px 14px 0;
+  position: absolute;
+  bottom: 5px;
+  left: 14px;
+  right: 14px;
   line-height: 28px;
 }
 .check {

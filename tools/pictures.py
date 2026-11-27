@@ -1,4 +1,4 @@
-"""Geometric illustrations for the five main stories."""
+"""Geometric illustrations for the regional leads."""
 
 NAVY = "#14213d"
 GOLD = "#ffd23f"
@@ -36,13 +36,6 @@ def kuwait(w, h):
     return svg(w, h, flag, "#f3e0cf")
 
 
-def gaza(w, h):
-    buildings = ('<path d="M16 54V23h31l8 11v20m5 0V12h32v42m7 0V30h24v24" '
-                 'fill="#9f7059" stroke="#60443c" stroke-width="3"/>'
-                 '<path d="M26 33h9m-9 10h9m37-20h9m-9 11h9m-9 11h9m28-5h7" '
-                 'stroke="#f9e5bf" stroke-width="4"/>')
-    return svg(w, h, buildings, "#edcfb7")
-
 
 def storm(w, h):
     clouds = ('<path d="M18 35a12 12 0 0 1 12-12 20 20 0 0 1 35-5 '
@@ -52,4 +45,19 @@ def storm(w, h):
     return svg(w, h, clouds, "#dae8f4")
 
 
-DRAW = {"summit": summit, "health": health, "kuwait": kuwait, "gaza": gaza, "storm": storm}
+DRAW = {"summit": summit, "health": health, "kuwait": kuwait, "storm": storm}
+
+# Silhouettes drawn for the narrow tiles. Each has a solid fill at thumbnail size.
+SILHOUETTES = {
+    "trade": '<path d="M4 9h14V5l7 7-7 7v-4H4zm20 11H10v-4l-7 7 7 7v-4h14z"/>',
+    "people": '<path d="M6 12a5 5 0 1 1 0 .1m10 0a5 5 0 1 1 0 .1M2 28v-4a7 7 0 0 1 14 0v4zm16 0v-4c0-2-1-4-2-5a7 7 0 0 1 13 5v4z"/>',
+    "book": '<path d="M3 6q6-2 12 2 6-4 12-2v19q-6-2-12 2-6-4-12-2zm11 4v13h2V10z"/>',
+    "ballot": '<path d="M4 15h22l2 5v8H2v-8zm4 2v2h14v-2zM12 4l11 4-4 7-11-4z"/>',
+}
+
+
+def feature_art(topic, color, width, height):
+    shape = SILHOUETTES[topic]
+    mark = (f'<g transform="translate(9 5) scale(1.72)" fill="#fffdf7" '
+            f'fill-rule="evenodd">{shape}</g>')
+    return svg(width, height, mark, color)
